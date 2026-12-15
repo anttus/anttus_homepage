@@ -9,6 +9,7 @@
     --accent: #F3C623;
 
     /* Backgrounds & Neutral Surfaces */
+    --bg-page: #ebede3;
     --bg-main: #F4F6FF;
     --bg-card: #ffffff;
     --bg-muted: #eaecf0;
@@ -17,6 +18,7 @@
     --text-main: #0f1729;
     --text-muted: #747f8a;
     --text-light: #f8fafc;
+    --text-on-primary: #F4F6FF; /* Text on --primary surfaces, same in both themes */
 
     /* Borders & Shadows */
     --border-color: #cccccc;
@@ -24,18 +26,27 @@
         0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root {
+        --bg-page: #0a0f1c;
         --bg-main: #0f1729;
         --bg-card: #1e293b;
         --text-main: #f8fafc;
         --text-muted: #94a3b8;
         --border-color: #334155;
     }
+
+    /* Bootstrap's defaults are too dark for a dark background */
+    .text-muted {
+        color: var(--text-muted);
+    }
+    .text-danger {
+        color: #fca5a5;
+    }
 }
 
 body {
-    background-color: #ebede3 !important;
+    background-color: var(--bg-page) !important;
     font-family: "Fira Code", monospace;
     color: var(--text-main);
     margin: 0;
@@ -72,7 +83,7 @@ ul {
 a {
     text-decoration: none;
     outline: none;
-    color: var(--bg-main);
+    color: var(--text-on-primary);
     transition: color 0.2s ease-in-out;
 }
 
@@ -218,7 +229,7 @@ a:focus {
 /* Left Sidebar */
 .profile-box .left-side {
     background-color: var(--primary);
-    color: var(--bg-main);
+    color: var(--text-on-primary);
     padding: 2.5rem;
     border-radius: 0 0 10px 10px;
 }
@@ -252,7 +263,7 @@ a:focus {
 .profile-box .left-side .ltitle {
     padding: 1rem;
     font-size: 1.4rem;
-    border-bottom: 1px solid var(--bg-main);
+    border-bottom: 1px solid var(--text-on-primary);
 }
 
 .profile-box .left-side .contact-box {
@@ -263,7 +274,7 @@ a:focus {
 
 .profile-box .left-side .contact-box .icon i {
     padding: 0.6rem;
-    border: 1px solid var(--bg-main);
+    border: 1px solid var(--text-on-primary);
     border-radius: 50%;
     width: 42px;
     height: 42px;
@@ -296,7 +307,7 @@ a:focus {
 }
 
 .fab {
-    color: var(--bg-main);
+    color: var(--text-on-primary);
     font-size: 1.5rem;
 }
 
@@ -483,7 +494,7 @@ a:focus {
     margin: 10px;
     background: none;
     border: none;
-    color: var(--bg-main);
+    color: var(--text-on-primary);
     font-size: 1.3rem;
     cursor: pointer;
 }
