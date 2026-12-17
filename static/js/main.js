@@ -16,6 +16,15 @@ function setGreetingByTime() {
     mainHeader.innerHTML = "Good evening!";
   }
 }
+
+// Links on the front page and in the CV sidebar
+const LINKS = {
+  linkedin: "https://www.linkedin.com/in/anttu-suhonen",
+  github: "https://github.com/anttus/",
+  music1: "https://soundcloud.com/wind_child/",
+  music2: "https://soundcloud.com/friedland-project/",
+};
+
 function siteApp() {
   return {
     showCV: false,
@@ -23,9 +32,9 @@ function siteApp() {
     error: false,
     errorMessage: "",
     fetched: false,
+    links: LINKS,
     data: {
       info: {},
-      links: {},
       about: { name: "", title: "", texts: [] },
       experience: { header: "", jobs: [] },
       education: { header: "", education: [] },
@@ -49,6 +58,7 @@ function siteApp() {
     },
 
     openCV() {
+      if (this.error) return;
       this.showCV = true;
       if (window.location.hash !== "#cv") {
         history.pushState({ page: "cv" }, "", "#cv");
@@ -75,8 +85,9 @@ function siteApp() {
           return res.json();
         })
         .then((parsedJson) => {
-          // Direct JSON object payload
-          this.data = parsedJson;
+          if (!parsedJson?.info) throw new Error("Invalid CV data");
+          // Keep defaults for any sections missing from the payload
+          this.data = { ...this.data, ...parsedJson };
           this.fetched = true;
         })
         .catch((err) => {

@@ -9,7 +9,7 @@
     --accent: #F3C623;
 
     /* Backgrounds & Neutral Surfaces */
-    --bg-page: #e3e9ed;
+    --bg-page: #e5eaee;
     --bg-main: #F4F6FF;
     --bg-card: #ffffff;
     --bg-muted: #eaecf0;
@@ -444,6 +444,18 @@ a:focus {
     color: var(--primary-hover);
 }
 
+.link-disabled,
+.link-disabled:hover,
+.link-disabled:focus {
+    color: var(--text-main);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.link-disabled ins {
+    text-decoration: none;
+}
+
 .social-link {
     font-size: 2.8rem;
 }
@@ -507,4 +519,8 @@ footer {
     font-size: 1.2rem;
     padding: 1.5rem;
     text-align: center;
+}
+
+hr {
+    border-top: 1px solid #ff8706
 }
